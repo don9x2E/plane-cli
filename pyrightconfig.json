@@ -1,0 +1,12 @@
+{
+  "include": [
+    "src"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "/home/jinny/plane-cli/.venv/lib/python3.12/site-packages"
+  ],
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "basic"
+}

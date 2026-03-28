@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  plane-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: plane-cli:latest
+    container_name: plane-cli
+    restart: unless-stopped
+    
+    environment:
+      # Plane API configuration
+      - PLANE_HOST=${PLANE_HOST:-https://api.plane.so}
+      - PLANE_API_KEY=${PLANE_API_KEY:-}
+      - PLANE_WORKSPACE=${PLANE_WORKSPACE:-}
+      - PLANE_PROJECT=${PLANE_PROJECT:-}
+      
+      # LLM configuration (OpenAI-compatible)
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      
+      # CLI settings
+      - PLANE_OUTPUT_FORMAT=${PLANE_OUTPUT_FORMAT:-table}
+      - PLANE_LANGUAGE=${PLANE_LANGUAGE:-ko}
+    
+    volumes:
+      # Persist configuration and session data
+      - plane-config:/home/plane/.config/plane-cli
+      - plane-data:/home/plane/.local/share/plane-cli
+    
+    # For interactive use
+    stdin_open: true
+    tty: true
+
+volumes:
+  plane-config:
+  plane-data:
